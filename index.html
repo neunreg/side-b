@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIDE B — Music Discovery Index</title>
+  <meta name="description" content="Minimal 1978 Braun hi-fi directory of 18 curated music discovery tools, plus a working client-side Playlist Lab workbench.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="meta-theme-color" content="#d6d8d4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SIDE B — Music Discovery Index">
+  <meta property="og:description" content="Minimal retro hi-fi directory of 18 music discovery tools, plus a working client-side Playlist Lab.">
+  <meta property="og:url" content="https://neunreg.github.io/side-b/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SIDE B — Music Discovery Index">
+  <meta name="twitter:description" content="18 curated music discovery tools + working Playlist Lab workbench.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sideb_theme_v3');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var tc = document.getElementById('meta-theme-color');
+        if (tc) tc.setAttribute('content', theme === 'dark' ? '#1b1d1b' : '#d6d8d4');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#index" class="brand" id="brand-home" aria-label="Side B index">
+        <svg class="brand-dial" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2v2.4M14 23.6V26M2 14h2.4M23.6 14H26M5.5 5.5l1.7 1.7M20.8 20.8l1.7 1.7M22.5 5.5l-1.7 1.7M7.2 20.8l-1.7 1.7" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M9.4 2.9l.9 2.2M18.6 2.9l-.9 2.2M2.9 9.4l2.2.9M2.9 18.6l2.2-.9M25.1 9.4l-2.2.9M25.1 18.6l-2.2-.9M9.4 25.1l.9-2.2M18.6 25.1l-.9-2.2" stroke="currentColor" stroke-width="0.75" opacity="0.65"/>
+          <circle cx="14" cy="14" r="7.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M14 14V7.2" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="14" cy="14" r="1.4" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-wordmark">SIDE B</span>
+      </a>
+
+      <nav class="header-switches" aria-label="Primary navigation">
+        <button type="button" class="hw-switch is-active" data-view-target="directory" aria-current="page">
+          <span class="hw-dot" aria-hidden="true"></span>
+          <span>INDEX</span>
+        </button>
+        <button type="button" class="hw-switch" data-view-target="lab">
+          <span class="hw-dot" aria-hidden="true"></span>
+          <span>LAB</span>
+        </button>
+        <button type="button" class="hw-switch hw-switch-theme" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">DARK</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap main-shell">
+    <!-- DIRECTORY VIEW -->
+    <section id="directory-view" aria-label="Music discovery directory">
+      <h1 class="sr-only">Side B — Music Discovery Index</h1>
+
+      <div class="control-strip">
+        <div class="lcd-search">
+          <label class="sr-only" for="search-input">Search platforms</label>
+          <input
+            type="text"
+            id="search-input"
+            class="lcd-input"
+            placeholder="SEARCH..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search music platforms"
+          >
+          <button type="button" class="lcd-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
+          <span class="lcd-count" id="result-count" role="status" aria-live="polite">[18]</span>
+        </div>
+
+        <div class="cat-switches" id="category-pills" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <div class="utility-row">
+        <div class="utility-left">
+          <button
+            type="button"
+            class="util-link"
+            id="filters-toggle"
+            aria-expanded="false"
+            aria-controls="filter-drawer"
+          >FILTERS <span id="filter-toggle-glyph">[+]</span><span class="filter-count" id="filter-badge" hidden></span></button>
+
+          <button type="button" class="util-link" id="random-pick" title="Inspect a random module">RANDOM</button>
+
+          <span class="active-chips" id="active-chips" aria-label="Active filters"></span>
+
+          <button type="button" class="util-link reset-link" id="reset-filters" hidden>RESET</button>
+        </div>
+
+        <div class="utility-right">
+          <label class="sort-wrap" for="sort-select">
+            <span class="sort-prefix">SORT</span>
+            <select id="sort-select" class="sort-select" aria-label="Sort platforms">
+              <option value="curated">CURATED</option>
+              <option value="az">A–Z</option>
+              <option value="featured">CORE FIRST</option>
+            </select>
+          </label>
+
+          <div class="layout-toggle" role="group" aria-label="View mode">
+            <button type="button" class="layout-btn is-active" data-layout="grid" aria-pressed="true">GRID</button>
+            <button type="button" class="layout-btn" data-layout="list" aria-pressed="false">LIST</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-drawer" id="filter-drawer" hidden>
+        <div class="drawer-row">
+          <span class="drawer-label">TAGS</span>
+          <div class="chip-grid" id="tag-chips" role="group" aria-label="Filter by tags"></div>
+        </div>
+        <div class="drawer-row">
+          <span class="drawer-label">ACCOUNT</span>
+          <div class="chip-grid" id="account-chips" role="group" aria-label="Filter by account"></div>
+        </div>
+        <div class="drawer-row">
+          <span class="drawer-label">MODE</span>
+          <div class="chip-grid" id="mode-chips" role="group" aria-label="Filter by discovery mode"></div>
+        </div>
+      </div>
+
+      <div id="catalog-container" class="catalog-grid" aria-label="Platforms catalog"></div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-copy">NO MATCHING MODULES.</p>
+        <button type="button" class="hw-switch" id="empty-reset">RESET</button>
+      </div>
+
+      <p class="legend-note"><span class="core-dot" aria-hidden="true"></span> CORE PICK</p>
+    </section>
+
+    <!-- PLAYLIST LAB WORKBENCH -->
+    <section id="lab-view" aria-label="Playlist Lab workbench" hidden>
+      <div id="lab-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-left" id="footer-left">SIDE B · 18 MODULES · NO ADS</p>
+      <button type="button" class="util-link" id="footer-switch">LAB →</button>
+    </div>
+  </footer>
+
+  <!-- SPEC SHEET DETAIL DIALOG -->
+  <div class="drawer-backdrop" id="detail-backdrop" hidden></div>
+  <aside
+    class="detail-drawer"
+    id="detail-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-title"
+    tabindex="-1"
+    hidden
+  >
+    <div class="detail-head">
+      <span class="detail-code">
+        <span id="detail-index">SPEC 01</span>
+        <span id="detail-featured" class="detail-core" hidden><span class="core-dot" aria-hidden="true"></span> CORE</span>
+      </span>
+      <button type="button" class="util-link" id="detail-close" aria-label="Close spec dialog">[X]</button>
+    </div>
+
+    <div class="detail-body" id="detail-body"></div>
+
+    <div class="detail-foot">
+      <div class="detail-pager">
+        <button type="button" class="hw-switch hw-switch-sm" id="detail-prev" aria-label="Previous module">&lt; PREV</button>
+        <button type="button" class="hw-switch hw-switch-sm" id="detail-next" aria-label="Next module">NEXT &gt;</button>
+      </div>
+      <a class="hw-switch hw-switch-sm hw-switch-lcd" id="detail-open-link" href="#" target="_blank" rel="noopener noreferrer">OPEN ↗</a>
+    </div>
+  </aside>
+
+  <script src="./data/data-bundle.js"></script>
+  <script src="./data/tracks-catalog.js"></script>
+  <script src="./lab.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
